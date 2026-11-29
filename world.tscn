@@ -1,36 +1,25 @@
-[gd_scene format=3 uid="uid://cfpf0m7dethd8"]
+[gd_scene format=4 uid="uid://cfpf0m7dethd8"]
 
-[ext_resource type="Script" uid="uid://1ypcqxvtdx00" path="res://player.gd" id="1_fj7yv"]
-[ext_resource type="Texture2D" uid="uid://b8ptn4rhxe3ef" path="res://icon.svg" id="2_tlwt5"]
+[ext_resource type="PackedScene" uid="uid://duwpnb7gsxi27" path="res://player.tscn" id="1_f3sb7"]
+[ext_resource type="Texture2D" uid="uid://cvjhep8g0kwvy" path="res://castle-floor-0001.png" id="2_fj7yv"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_gp73r"]
-size = Vector2(1151, 101)
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tlwt5"]
+texture = ExtResource("2_fj7yv")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_feb2p"]
-size = Vector2(81, 73.5)
+[sub_resource type="TileSet" id="TileSet_feb2p"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
+sources/1 = SubResource("TileSetAtlasSource_tlwt5")
 
 [node name="world" type="Node2D" unique_id=444272971]
 
-[node name="floor" type="StaticBody2D" parent="." unique_id=255326380]
+[node name="player" parent="." unique_id=665754835 instance=ExtResource("1_f3sb7")]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="floor" unique_id=1615550895]
-position = Vector2(576.5, 597)
-shape = SubResource("RectangleShape2D_gp73r")
-
-[node name="ColorRect" type="ColorRect" parent="." unique_id=48400918]
-offset_top = 549.0
-offset_right = 1151.0
-offset_bottom = 647.0
-
-[node name="player" type="CharacterBody2D" parent="." unique_id=1171956497]
-script = ExtResource("1_fj7yv")
-
-[node name="Sprite2D" type="Sprite2D" parent="player" unique_id=340269443]
-position = Vector2(113, 506.5)
-scale = Vector2(0.625, 0.6015625)
-texture = ExtResource("2_tlwt5")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="player" unique_id=790646126]
-position = Vector2(114, 506)
-shape = SubResource("RectangleShape2D_feb2p")
-debug_color = Color(0.8935523, 0.30384097, 0.28270116, 0.41960785)
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1731100097]
+tile_map_data = PackedByteArray("AAAAAAQAAQAAAAAAAAACAAQAAQAAAAAAAAAEAAQAAQAAAAAAAAAGAAQAAQAAAAAAAAAIAAQAAQAAAAAAAAAKAAQAAQAAAAAAAAAMAAQAAQAAAAAAAAAOAAQAAQAAAAAAAAAQAAQAAQAAAAAAAAASAAQAAQAAAAAAAAABAAQAAQABAAAAAAADAAQAAQABAAAAAAAFAAQAAQABAAAAAAAHAAQAAQABAAAAAAAJAAQAAQABAAAAAAALAAQAAQABAAAAAAANAAQAAQABAAAAAAAPAAQAAQABAAAAAAARAAQAAQABAAAAAAATAAQAAQABAAAAAAA=")
+tile_set = SubResource("TileSet_feb2p")
