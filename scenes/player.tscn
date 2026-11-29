@@ -10,6 +10,8 @@ size = Vector2(32, 32)
 size = Vector2(32, 28)
 
 [node name="player" type="CharacterBody2D" unique_id=665754835]
+collision_layer = 2
+collision_mask = 1
 script = ExtResource("1_onrkg")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=197839149]
@@ -25,6 +27,8 @@ limit_left = 0
 limit_bottom = 360
 
 [node name="AttackHitbox" type="Area2D" parent="." unique_id=2091800666]
+collision_layer = 8
+collision_mask = 16
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox" unique_id=1699658467]
 position = Vector2(32, 0)

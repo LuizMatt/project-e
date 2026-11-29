@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://duwpnb7gsxi27" path="res://scenes/player.tscn" id="1_f3sb7"]
 [ext_resource type="Texture2D" uid="uid://cvjhep8g0kwvy" path="res://assets/sprites/castle-floor-0001.png" id="2_fj7yv"]
+[ext_resource type="PackedScene" uid="uid://b5m8qx4n1t6vp" path="res://scenes/enemy.tscn" id="3_enemy_scene"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tlwt5"]
 texture = ExtResource("2_fj7yv")
@@ -24,3 +25,6 @@ tile_set = SubResource("TileSet_feb2p")
 
 [node name="player" parent="." unique_id=665754835 instance=ExtResource("1_f3sb7")]
 position = Vector2(64, 250)
+
+[node name="enemy" parent="." unique_id=987654320 instance=ExtResource("3_enemy_scene")]
+position = Vector2(350, 250)
