@@ -32,7 +32,7 @@ Documento guia oficial do **project-e**, definindo a visão do jogo, arquitetura
 - **Sistema de Sobrevivência:** **4 pontos de vida (HP)**, invencibilidade curta pós-dano (*i-frames*), itens de recuperação de vida e **Checkpoints** entre seções.
 - **Meta Fechada da Versão 1.0:**
   - **1 Castelo Completo** dividido em **4 salas conectadas** (Entrada → Salão Vertical → Antessala de Desafio → Arena do Boss).
-  - **3 arquétipos de inimigos comuns** (Guarda Patrulheiro, Atirador Fixo, Voador).
+  - **3 arquétipos genéricos de inimigos comuns** (Terrestre Patrulheiro, Atirador à Distância, Inimigo Aéreo).
   - **1 Boss Final** com 2 fases de comportamento.
   - Ciclo completo de jogo: Menu Inicial, HUD, Pause, Game Over (retorno ao Checkpoint) e Tela de Vitória.
 
@@ -75,7 +75,7 @@ project-e/
 │   └── ROADMAP_E_ARQUITETURA.md
 ├── scenes/
 │   ├── components/         # Cenas de Hitbox, Hurtbox, Health (quando necessário)
-│   ├── enemies/            # patrol_guard.tscn, ranged_mage.tscn, flying_bat.tscn, boss.tscn
+│   ├── enemies/            # patrol_enemy.tscn, ranged_enemy.tscn, flying_enemy.tscn, boss.tscn
 │   ├── interactables/      # checkpoint.tscn, health_pickup.tscn, spikes.tscn, room_door.tscn
 │   ├── player/             # player.tscn
 │   ├── projectiles/        # enemy_projectile.tscn
@@ -218,11 +218,11 @@ Use as caixas `[ ]` abaixo para acompanhar sua evolução. **Regra principal:** 
 
 > **Objetivo:** Criar as peças de gameplay que vão rechear as salas do castelo.
 
-#### 2.1 Base de Inimigos e os 3 Arquétipos
+#### 2.1 Base de Inimigos e os 3 Arquétipos Genéricos
 - [ ] Criar `base_enemy.gd` centralizando gravidade, knockback, flash de dano e morte.
-- [ ] **Inimigo 1 — Guarda Patrulheiro (`patrol_guard`):** evoluir o inimigo atual com `RayCast2D` / área frontal para dar uma investida ou estocada quando o Player se aproxima.
-- [ ] **Inimigo 2 — Mago/Arqueiro Fixo (`ranged_mage`):** detecta a direção do Player, faz breve telegrafia visual (carregamento do tiro) e dispara `enemy_projectile.tscn`.
-- [ ] **Inimigo 3 — Voador (`flying_bat`):** flutua no teto/ar sem gravidade e faz um voo rasante em direção à posição do Player ao detectá-lo, retornando à altura base depois.
+- [ ] **Inimigo 1 — Terrestre Patrulheiro (`patrol_enemy`):** evoluir o inimigo atual com `RayCast2D` / área frontal para dar uma investida ou ataque curto quando o Player se aproxima.
+- [ ] **Inimigo 2 — Atirador à Distância (`ranged_enemy`):** detecta a direção do Player, faz breve telegrafia visual (carregamento do tiro) e dispara `enemy_projectile.tscn`.
+- [ ] **Inimigo 3 — Aéreo (`flying_enemy`):** flutua no ar sem gravidade e avança na direção do Player ao detectá-lo, retornando à altura base depois.
 
 #### 2.2 Elementos de Fase e Sobrevivência
 - [ ] Criar Autoload inicial `GameManager` (`scripts/autoload/game_manager.gd`) guardando vida atual e último Checkpoint ativo.
@@ -245,8 +245,8 @@ Use as caixas `[ ]` abaixo para acompanhar sua evolução. **Regra principal:** 
 - [ ] Configurar limites automáticos da `Camera2D` por sala usando um `ReferenceRect` ou dimensões do `TileMapLayer`.
 
 #### 3.2 Construção das 4 Salas (Level Design)
-- [ ] **Sala 1 (`room_01_entrance.tscn`):** Pátio/entrada apresentando movimentação, pulo sobre fossos/espinhos leves e Guardas Patrulheiros.
-- [ ] **Sala 2 (`room_02_hall.tscn`):** Salão vertical com plataformas exigindo pulo preciso + Dash contra Atiradores e Voadores; inclui **Checkpoint 1**.
+- [ ] **Sala 1 (`room_01_entrance.tscn`):** Entrada apresentando movimentação, pulo sobre fossos/espinhos leves e Inimigos Terrestres (`patrol_enemy`).
+- [ ] **Sala 2 (`room_02_hall.tscn`):** Salão vertical com plataformas exigindo pulo preciso + Dash contra Atiradores (`ranged_enemy`) e Aéreos (`flying_enemy`); inclui **Checkpoint 1**.
 - [ ] **Sala 3 (`room_03_gauntlet.tscn`):** Corredor intenso combinando os 3 inimigos e armadilhas, terminando em uma antessala calma com **Checkpoint 2 + Cura** antes do chefe.
 - [ ] **Sala 4 (`room_04_boss.tscn`):** Arena fechada (grade/porta fecha ao entrar) com gatilho de início da luta e barra de vida do Boss na HUD.
 
