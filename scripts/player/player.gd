@@ -20,6 +20,7 @@ enum State { IDLE, RUN, JUMP, FALL, DASH, ATTACK, HURT, DEAD }
 @export_group("Combat")
 @export var attack_1_duration: float = 0.14
 @export var attack_2_duration: float = 0.18
+@export var attack_active_duration: float = 0.08
 @export var combo_window: float = 0.25
 @export var hurt_duration: float = 0.18
 @export var hurt_knockback: Vector2 = Vector2(180.0, -140.0)
@@ -35,6 +36,7 @@ var _dash_cooldown_timer: float = 0.0
 var _can_air_dash: bool = true
 
 var _attack_timer: float = 0.0
+var _attack_active_timer: float = 0.0
 var _combo_step: int = 0
 var _combo_queued: bool = false
 var _combo_reset_timer: float = 0.0
@@ -91,6 +93,9 @@ func _physics_process(delta: float) -> void:
 			if Input.is_action_just_pressed("dash") and try_start_dash():
 				move_and_slide()
 				return
+			_attack_active_timer -= delta
+			if _attack_active_timer <= 0.0 and not attack_collision.disabled:
+				attack_collision.disabled = true
 			_attack_timer -= delta
 			if _attack_timer <= 0.0:
 				_finish_attack_step()
@@ -212,6 +217,7 @@ func start_attack() -> void:
 		_attack_timer = attack_1_duration
 		attack_hitbox.damage = 1
 
+	_attack_active_timer = attack_active_duration
 	attack_collision.disabled = false
 
 func _finish_attack_step() -> void:
@@ -228,6 +234,7 @@ func _finish_attack_step() -> void:
 
 func _cancel_attack_hitbox() -> void:
 	attack_collision.set_deferred("disabled", true)
+	_attack_active_timer = 0.0
 	_combo_queued = false
 
 func _on_damaged(_amount: int, knockback_dir: Vector2) -> void:

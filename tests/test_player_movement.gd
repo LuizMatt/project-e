@@ -62,6 +62,44 @@ func _initialize() -> void:
 	health.take_damage(3, Vector2.LEFT)
 	_assert(player.current_state == player.State.DEAD, "Player should enter State.DEAD at 0 HP")
 
+	# 5. Janela ativa de hitbox vs recovery e encadeamento de combo (Hit 1 -> Hit 2)
+	var floor_body := StaticBody2D.new()
+	floor_body.collision_layer = 1
+	floor_body.position = Vector2(0, 40)
+	var floor_shape := CollisionShape2D.new()
+	var floor_rect := RectangleShape2D.new()
+	floor_rect.size = Vector2(400, 30)
+	floor_shape.shape = floor_rect
+	floor_body.add_child(floor_shape)
+	root.add_child(floor_body)
+
+	var grounded_player := PlayerScene.instantiate() as Player
+	grounded_player.position = Vector2(0, 10)
+	root.add_child(grounded_player)
+	for _i in 10:
+		await physics_frame
+		if grounded_player.is_on_floor():
+			break
+	_assert(grounded_player.is_on_floor(), "Grounded player test fixture should stand on floor")
+
+	var grounded_attack_col := grounded_player.get_node("AttackHitbox/CollisionShape2D") as CollisionShape2D
+	grounded_player.start_attack()
+	_assert(grounded_player.current_state == grounded_player.State.ATTACK, "start_attack should enter State.ATTACK")
+	_assert(grounded_player._combo_step == 1, "First swing should be combo step 1")
+	_assert(grounded_attack_col.disabled == false, "Hit 1 should enable AttackHitbox/CollisionShape2D immediately")
+
+	# Avança 0.09s (> attack_active_duration 0.08s, ainda < attack_1_duration 0.14s)
+	grounded_player._physics_process(0.09)
+	_assert(grounded_attack_col.disabled == true, "AttackHitbox/CollisionShape2D must disable after attack_active_duration (0.08s) to prevent double-hit")
+	_assert(grounded_player.current_state == grounded_player.State.ATTACK, "Player must remain in State.ATTACK during recovery gap")
+
+	# Enfileira Hit 2 durante o recovery de Hit 1 e avança além de attack_1_duration (0.14s)
+	grounded_player._combo_queued = true
+	grounded_player._physics_process(0.06)
+	_assert(grounded_player.current_state == grounded_player.State.ATTACK, "Queued combo should keep player in State.ATTACK for Hit 2")
+	_assert(grounded_player._combo_step == 2, "Finishing Hit 1 with _combo_queued should chain into combo step 2")
+	_assert(grounded_attack_col.disabled == false, "Chaining into Hit 2 after recovery gap should re-enable AttackHitbox/CollisionShape2D")
+
 	if failures == 0:
 		print("PASS: test_player_movement")
 		quit(0)
