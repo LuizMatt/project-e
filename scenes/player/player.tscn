@@ -2,12 +2,18 @@
 
 [ext_resource type="Script" path="res://scripts/player/player.gd" id="1_onrkg"]
 [ext_resource type="Texture2D" uid="uid://b8ptn4rhxe3ef" path="res://assets/icons/icon.svg" id="2_i3pqv"]
+[ext_resource type="Script" path="res://scripts/components/health_component.gd" id="3_health"]
+[ext_resource type="Script" path="res://scripts/components/hurtbox_component.gd" id="4_hurtbox"]
+[ext_resource type="Script" path="res://scripts/components/hitbox_component.gd" id="5_hitbox"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_feb2p"]
-size = Vector2(32, 32)
+size = Vector2(28, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(24, 28)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gp73r"]
-size = Vector2(32, 28)
+size = Vector2(34, 28)
 
 [node name="player" type="CharacterBody2D" unique_id=665754835]
 collision_layer = 2
@@ -26,12 +32,30 @@ debug_color = Color(0.8935523, 0.30384097, 0.28270116, 0.41960785)
 limit_left = 0
 limit_bottom = 360
 
+[node name="HealthComponent" type="Node" parent="." unique_id=198273645]
+script = ExtResource("3_health")
+max_health = 4
+invincibility_duration = 0.8
+
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health_component") unique_id=198273646]
+collision_layer = 64
+collision_mask = 32
+script = ExtResource("4_hurtbox")
+health_component = NodePath("../HealthComponent")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=198273647]
+shape = SubResource("RectangleShape2D_hurt")
+debug_color = Color(0.2, 0.6, 1, 0.35)
+
 [node name="AttackHitbox" type="Area2D" parent="." unique_id=2091800666]
 collision_layer = 8
 collision_mask = 16
+script = ExtResource("5_hitbox")
+damage = 1
+knockback_force = 200.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox" unique_id=1699658467]
-position = Vector2(32, 0)
+position = Vector2(30, 0)
 shape = SubResource("RectangleShape2D_gp73r")
 disabled = true
 debug_color = Color(0.099902265, 0.6298002, 0.44847554, 0.41960785)
