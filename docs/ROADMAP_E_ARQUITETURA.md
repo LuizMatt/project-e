@@ -194,21 +194,21 @@ Use as caixas `[ ]` abaixo para acompanhar sua evolução. **Regra principal:** 
 > **Objetivo:** Deixar o controle do personagem viciante e o combate funcionando nos dois sentidos (player bate e apanha), ainda usando visuais simples/placeholders.
 
 #### 1.1 Organização e Componentes
-- [ ] Reorganizar subpastas iniciais em `scenes/` e `scripts/` (`player/`, `enemies/`, `components/`, `ui/`, `rooms/`).
-- [ ] Renomear a camada `4` (`player_attack` → `player_hitbox`) e configurar as camadas `6` (`enemy_hitbox`), `7` (`player_hurtbox`) e `8` (`interactables`) no `project.godot`, além de adicionar `dash` (`Shift`), `interact` (`E`) e `pause` (`Esc`) no `InputMap`.
-- [ ] Criar `HealthComponent`, `HitboxComponent` e `HurtboxComponent` em `scripts/components/`.
-- [ ] Migrar o `player` e o `enemy` atuais para usarem os 3 componentes novos.
+- [x] Reorganizar subpastas iniciais em `scenes/` e `scripts/` (`player/`, `enemies/`, `components/`, `ui/`, `rooms/`).
+- [x] Renomear a camada `4` (`player_attack` → `player_hitbox`) e configurar as camadas `6` (`enemy_hitbox`), `7` (`player_hurtbox`) e `8` (`interactables`) no `project.godot`, além de adicionar `dash` (`Shift`), `interact` (`E`) e `pause` (`Esc`) no `InputMap`.
+- [x] Criar `HealthComponent`, `HitboxComponent` e `HurtboxComponent` em `scripts/components/`.
+- [x] Migrar o `player` e o `enemy` atuais para usarem os 3 componentes novos.
 
 #### 1.2 Movimentação Ágil do Player
-- [ ] Estruturar estados claros no `player.gd` (`IDLE`, `RUN`, `JUMP`, `FALL`, `DASH`, `ATTACK`, `HURT`, `DEAD`).
-- [ ] Implementar **Coyote Time** (`0.10s`), **Jump Buffer** (`0.10s`) e **pulo de altura variável**.
-- [ ] Implementar **Dash no `Shift`** com suspensão de gravidade, cooldown, limite de 1 dash aéreo e *i-frames* durante a esquiva.
+- [x] Estruturar estados claros no `player.gd` (`IDLE`, `RUN`, `JUMP`, `FALL`, `DASH`, `ATTACK`, `HURT`, `DEAD`).
+- [x] Implementar **Coyote Time** (`0.10s`), **Jump Buffer** (`0.10s`) e **pulo de altura variável**.
+- [x] Implementar **Dash no `Shift`** com suspensão de gravidade, cooldown, limite de 1 dash aéreo e *i-frames* durante a esquiva.
 
 #### 1.3 Combate Bilateral e HUD Básica
-- [ ] Adicionar `HitboxComponent` de contato/ataque no inimigo para causar dano ao Player.
-- [ ] Implementar reação de dano no Player (`HURT` com knockback curto + `0.80s` de *i-frames* piscando) e estado de morte (`DEAD`).
-- [ ] Refinar ataque do Player para combo ágil de 2 golpes terrestres + ataque aéreo sem travar o movimento no ar.
-- [ ] Criar `hud.tscn` (`CanvasLayer`) exibindo os 4 pontos de vida do Player sincronizados via sinal `health_changed`.
+- [x] Adicionar `HitboxComponent` de contato/ataque no inimigo para causar dano ao Player.
+- [x] Implementar reação de dano no Player (`HURT` com knockback curto + `0.80s` de *i-frames* piscando) e estado de morte (`DEAD`).
+- [x] Refinar ataque do Player para combo ágil de 2 golpes terrestres + ataque aéreo sem travar o movimento no ar.
+- [x] Criar `hud.tscn` (`CanvasLayer`) exibindo os 4 pontos de vida do Player sincronizados via sinal `health_changed`.
 
 > **Critério de Conclusão do Marco 1:** Na sala de testes, o Player pula com precisão cirúrgica, atravessa o inimigo no `Shift` sem tomar dano, toma dano + knockback se errar o tempo, vê sua vida cair na HUD, derrota inimigos e morre ao chegar a 0 de vida.
 
