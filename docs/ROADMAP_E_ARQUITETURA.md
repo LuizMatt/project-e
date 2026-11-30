@@ -32,7 +32,7 @@ Documento guia oficial do **project-e**, definindo a visão do jogo, arquitetura
 - **Sistema de Sobrevivência:** **4 pontos de vida (HP)**, invencibilidade curta pós-dano (*i-frames*), itens de recuperação de vida e **Checkpoints** entre seções.
 - **Meta Fechada da Versão 1.0:**
   - **1 Castelo Completo** dividido em **4 salas conectadas** (Entrada → Salão Vertical → Antessala de Desafio → Arena do Boss).
-  - **3 arquétipos de inimigos comuns** (Guarda Patrulheiro, Atirador Fixo, Voador).
+  - **3 arquétipos genéricos de inimigos comuns** (Terrestre Patrulheiro, Atirador à Distância, Inimigo Aéreo).
   - **1 Boss Final** com 2 fases de comportamento.
   - Ciclo completo de jogo: Menu Inicial, HUD, Pause, Game Over (retorno ao Checkpoint) e Tela de Vitória.
 
@@ -75,7 +75,7 @@ project-e/
 │   └── ROADMAP_E_ARQUITETURA.md
 ├── scenes/
 │   ├── components/         # Cenas de Hitbox, Hurtbox, Health (quando necessário)
-│   ├── enemies/            # patrol_guard.tscn, ranged_mage.tscn, flying_bat.tscn, boss.tscn
+│   ├── enemies/            # patrol_enemy.tscn, ranged_enemy.tscn, flying_enemy.tscn, boss.tscn
 │   ├── interactables/      # checkpoint.tscn, health_pickup.tscn, spikes.tscn, room_door.tscn
 │   ├── player/             # player.tscn
 │   ├── projectiles/        # enemy_projectile.tscn
@@ -194,21 +194,21 @@ Use as caixas `[ ]` abaixo para acompanhar sua evolução. **Regra principal:** 
 > **Objetivo:** Deixar o controle do personagem viciante e o combate funcionando nos dois sentidos (player bate e apanha), ainda usando visuais simples/placeholders.
 
 #### 1.1 Organização e Componentes
-- [ ] Reorganizar subpastas iniciais em `scenes/` e `scripts/` (`player/`, `enemies/`, `components/`, `ui/`, `rooms/`).
-- [ ] Renomear a camada `4` (`player_attack` → `player_hitbox`) e configurar as camadas `6` (`enemy_hitbox`), `7` (`player_hurtbox`) e `8` (`interactables`) no `project.godot`, além de adicionar `dash` (`Shift`), `interact` (`E`) e `pause` (`Esc`) no `InputMap`.
-- [ ] Criar `HealthComponent`, `HitboxComponent` e `HurtboxComponent` em `scripts/components/`.
-- [ ] Migrar o `player` e o `enemy` atuais para usarem os 3 componentes novos.
+- [x] Reorganizar subpastas iniciais em `scenes/` e `scripts/` (`player/`, `enemies/`, `components/`, `ui/`, `rooms/`).
+- [x] Renomear a camada `4` (`player_attack` → `player_hitbox`) e configurar as camadas `6` (`enemy_hitbox`), `7` (`player_hurtbox`) e `8` (`interactables`) no `project.godot`, além de adicionar `dash` (`Shift`), `interact` (`E`) e `pause` (`Esc`) no `InputMap`.
+- [x] Criar `HealthComponent`, `HitboxComponent` e `HurtboxComponent` em `scripts/components/`.
+- [x] Migrar o `player` e o `enemy` atuais para usarem os 3 componentes novos.
 
 #### 1.2 Movimentação Ágil do Player
-- [ ] Estruturar estados claros no `player.gd` (`IDLE`, `RUN`, `JUMP`, `FALL`, `DASH`, `ATTACK`, `HURT`, `DEAD`).
-- [ ] Implementar **Coyote Time** (`0.10s`), **Jump Buffer** (`0.10s`) e **pulo de altura variável**.
-- [ ] Implementar **Dash no `Shift`** com suspensão de gravidade, cooldown, limite de 1 dash aéreo e *i-frames* durante a esquiva.
+- [x] Estruturar estados claros no `player.gd` (`IDLE`, `RUN`, `JUMP`, `FALL`, `DASH`, `ATTACK`, `HURT`, `DEAD`).
+- [x] Implementar **Coyote Time** (`0.10s`), **Jump Buffer** (`0.10s`) e **pulo de altura variável**.
+- [x] Implementar **Dash no `Shift`** com suspensão de gravidade, cooldown, limite de 1 dash aéreo e *i-frames* durante a esquiva.
 
 #### 1.3 Combate Bilateral e HUD Básica
-- [ ] Adicionar `HitboxComponent` de contato/ataque no inimigo para causar dano ao Player.
-- [ ] Implementar reação de dano no Player (`HURT` com knockback curto + `0.80s` de *i-frames* piscando) e estado de morte (`DEAD`).
-- [ ] Refinar ataque do Player para combo ágil de 2 golpes terrestres + ataque aéreo sem travar o movimento no ar.
-- [ ] Criar `hud.tscn` (`CanvasLayer`) exibindo os 4 pontos de vida do Player sincronizados via sinal `health_changed`.
+- [x] Adicionar `HitboxComponent` de contato/ataque no inimigo para causar dano ao Player.
+- [x] Implementar reação de dano no Player (`HURT` com knockback curto + `0.80s` de *i-frames* piscando) e estado de morte (`DEAD`).
+- [x] Refinar ataque do Player para combo ágil de 2 golpes terrestres + ataque aéreo sem travar o movimento no ar.
+- [x] Criar `hud.tscn` (`CanvasLayer`) exibindo os 4 pontos de vida do Player sincronizados via sinal `health_changed`.
 
 > **Critério de Conclusão do Marco 1:** Na sala de testes, o Player pula com precisão cirúrgica, atravessa o inimigo no `Shift` sem tomar dano, toma dano + knockback se errar o tempo, vê sua vida cair na HUD, derrota inimigos e morre ao chegar a 0 de vida.
 
@@ -218,11 +218,11 @@ Use as caixas `[ ]` abaixo para acompanhar sua evolução. **Regra principal:** 
 
 > **Objetivo:** Criar as peças de gameplay que vão rechear as salas do castelo.
 
-#### 2.1 Base de Inimigos e os 3 Arquétipos
+#### 2.1 Base de Inimigos e os 3 Arquétipos Genéricos
 - [ ] Criar `base_enemy.gd` centralizando gravidade, knockback, flash de dano e morte.
-- [ ] **Inimigo 1 — Guarda Patrulheiro (`patrol_guard`):** evoluir o inimigo atual com `RayCast2D` / área frontal para dar uma investida ou estocada quando o Player se aproxima.
-- [ ] **Inimigo 2 — Mago/Arqueiro Fixo (`ranged_mage`):** detecta a direção do Player, faz breve telegrafia visual (carregamento do tiro) e dispara `enemy_projectile.tscn`.
-- [ ] **Inimigo 3 — Voador (`flying_bat`):** flutua no teto/ar sem gravidade e faz um voo rasante em direção à posição do Player ao detectá-lo, retornando à altura base depois.
+- [ ] **Inimigo 1 — Terrestre Patrulheiro (`patrol_enemy`):** evoluir o inimigo atual com `RayCast2D` / área frontal para dar uma investida ou ataque curto quando o Player se aproxima.
+- [ ] **Inimigo 2 — Atirador à Distância (`ranged_enemy`):** detecta a direção do Player, faz breve telegrafia visual (carregamento do tiro) e dispara `enemy_projectile.tscn`.
+- [ ] **Inimigo 3 — Aéreo (`flying_enemy`):** flutua no ar sem gravidade e avança na direção do Player ao detectá-lo, retornando à altura base depois.
 
 #### 2.2 Elementos de Fase e Sobrevivência
 - [ ] Criar Autoload inicial `GameManager` (`scripts/autoload/game_manager.gd`) guardando vida atual e último Checkpoint ativo.
@@ -245,8 +245,8 @@ Use as caixas `[ ]` abaixo para acompanhar sua evolução. **Regra principal:** 
 - [ ] Configurar limites automáticos da `Camera2D` por sala usando um `ReferenceRect` ou dimensões do `TileMapLayer`.
 
 #### 3.2 Construção das 4 Salas (Level Design)
-- [ ] **Sala 1 (`room_01_entrance.tscn`):** Pátio/entrada apresentando movimentação, pulo sobre fossos/espinhos leves e Guardas Patrulheiros.
-- [ ] **Sala 2 (`room_02_hall.tscn`):** Salão vertical com plataformas exigindo pulo preciso + Dash contra Atiradores e Voadores; inclui **Checkpoint 1**.
+- [ ] **Sala 1 (`room_01_entrance.tscn`):** Entrada apresentando movimentação, pulo sobre fossos/espinhos leves e Inimigos Terrestres (`patrol_enemy`).
+- [ ] **Sala 2 (`room_02_hall.tscn`):** Salão vertical com plataformas exigindo pulo preciso + Dash contra Atiradores (`ranged_enemy`) e Aéreos (`flying_enemy`); inclui **Checkpoint 1**.
 - [ ] **Sala 3 (`room_03_gauntlet.tscn`):** Corredor intenso combinando os 3 inimigos e armadilhas, terminando em uma antessala calma com **Checkpoint 2 + Cura** antes do chefe.
 - [ ] **Sala 4 (`room_04_boss.tscn`):** Arena fechada (grade/porta fecha ao entrar) com gatilho de início da luta e barra de vida do Boss na HUD.
 
