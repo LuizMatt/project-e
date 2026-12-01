@@ -57,6 +57,13 @@ func _initialize() -> void:
 		hurtbox._on_area_entered(sword)
 		_assert(health.current_health == 2, "patrol_enemy should lose 1 HP when hit by player HitboxComponent")
 		_assert(enemy.knockback.x > 0.0, "patrol_enemy should receive rightward knockback when hit from the left")
+		_assert(enemy._flash_tween != null and enemy._flash_tween.is_running(), "Non-lethal damage should start damage flash tween")
+
+		# Teste de morte durante flash ativo: flash tween deve ser encerrado e nao reiniciar
+		health.is_invincible = false
+		health.take_damage(2, Vector2.RIGHT)
+		_assert(enemy.is_dying, "Lethal damage should set is_dying = true")
+		_assert(enemy._flash_tween == null or not enemy._flash_tween.is_running(), "Lethal damage must kill any active flash tween instead of racing death fade")
 
 	if failures == 0:
 		print("PASS: test_patrol_enemy")

@@ -9,6 +9,7 @@ extends CharacterBody2D
 
 var knockback: Vector2 = Vector2.ZERO
 var is_dying: bool = false
+var _flash_tween: Tween
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var body_collision: CollisionShape2D = $CollisionShape2D
@@ -53,19 +54,24 @@ func _on_damaged(amount: int, knockback_dir: Vector2) -> void:
 		var push_dir := knockback_dir.normalized() if knockback_dir != Vector2.ZERO else Vector2.RIGHT
 		knockback = push_dir * knockback_speed_x
 
-	_play_damage_flash()
+	if health_component.current_health > 0:
+		_play_damage_flash()
 	_on_enemy_damaged(amount, knockback_dir)
 
 func _on_enemy_damaged(_amount: int, _knockback_dir: Vector2) -> void:
 	pass
 
 func _play_damage_flash() -> void:
-	var tween := create_tween()
+	if _flash_tween != null and _flash_tween.is_running():
+		_flash_tween.kill()
+	_flash_tween = create_tween()
 	sprite.modulate = Color(3.0, 0.4, 0.4, 1.0)
-	tween.tween_property(sprite, "modulate", base_color, 0.15)
+	_flash_tween.tween_property(sprite, "modulate", base_color, 0.15)
 
 func _on_died() -> void:
 	is_dying = true
+	if _flash_tween != null and _flash_tween.is_running():
+		_flash_tween.kill()
 	body_collision.set_deferred("disabled", true)
 	hurtbox_collision.set_deferred("disabled", true)
 	if contact_collision != null:

@@ -23,10 +23,10 @@ func _on_enemy_ready() -> void:
 func _process_ai(delta: float) -> void:
 	match patrol_state:
 		PatrolState.PATROL:
-			if trigger_lunge_if_player_detected():
-				return
 			if is_on_wall() or (is_on_floor() and not floor_detector.is_colliding()):
 				flip_direction()
+			elif trigger_lunge_if_player_detected():
+				return
 			velocity.x = direction * speed
 
 		PatrolState.WINDUP:
