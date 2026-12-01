@@ -239,22 +239,22 @@ Use as caixas `[ ]` abaixo para acompanhar sua evolução. **Regra principal:** 
 > **Objetivo:** Construir a jornada completa das 4 salas do castelo até a luta final.
 
 #### 3.1 Sistema de Salas e Transição
-- [ ] Expandir o `GameManager` para suportar troca entre cenas (`change_room(target_scene_path, target_spawn_id)`) mantendo HP e Checkpoint salvo.
-- [ ] Criar `RoomDoor` / `RoomTransition` (`Area2D` na camada `interactables`) + nó `SpawnPoint` identificado por ID (`ex: "from_room_01"`).
-- [ ] Configurar transição com *fade-out / fade-in* curto (`0.2s`), travando o controle do Player durante a passagem.
-- [ ] Configurar limites automáticos da `Camera2D` por sala usando um `ReferenceRect` ou dimensões do `TileMapLayer`.
+- [x] Expandir o `GameManager` para suportar troca entre cenas (`change_room(target_scene_path, target_spawn_id)`) mantendo HP e Checkpoint salvo.
+- [x] Criar `RoomDoor` / `RoomTransition` (`Area2D` na camada `interactables`) + nó `SpawnPoint` identificado por ID (`ex: "from_room_01"`).
+- [x] Configurar transição com *fade-out / fade-in* curto (`0.2s`), travando o controle do Player durante a passagem.
+- [x] Configurar limites automáticos da `Camera2D` por sala usando um `ReferenceRect` ou dimensões do `TileMapLayer`.
 
 #### 3.2 Construção das 4 Salas (Level Design)
-- [ ] **Sala 1 (`room_01_entrance.tscn`):** Entrada apresentando movimentação, pulo sobre fossos/espinhos leves e Inimigos Terrestres (`patrol_enemy`).
-- [ ] **Sala 2 (`room_02_hall.tscn`):** Salão vertical com plataformas exigindo pulo preciso + Dash contra Atiradores (`ranged_enemy`) e Aéreos (`flying_enemy`); inclui **Checkpoint 1**.
-- [ ] **Sala 3 (`room_03_gauntlet.tscn`):** Corredor intenso combinando os 3 inimigos e armadilhas, terminando em uma antessala calma com **Checkpoint 2 + Cura** antes do chefe.
-- [ ] **Sala 4 (`room_04_boss.tscn`):** Arena fechada (grade/porta fecha ao entrar) com gatilho de início da luta e barra de vida do Boss na HUD.
+- [x] **Sala 1 (`room_01_entrance.tscn`):** Entrada apresentando movimentação, pulo sobre fossos/espinhos leves e Inimigos Terrestres (`patrol_enemy`).
+- [x] **Sala 2 (`room_02_hall.tscn`):** Salão vertical com plataformas exigindo pulo preciso + Dash contra Atiradores (`ranged_enemy`) e Aéreos (`flying_enemy`); inclui **Checkpoint 1**.
+- [x] **Sala 3 (`room_03_gauntlet.tscn`):** Corredor intenso combinando os 3 inimigos e armadilhas, terminando em uma antessala calma com **Checkpoint 2 + Cura** antes do chefe.
+- [x] **Sala 4 (`room_04_boss.tscn`):** Arena fechada (grade/porta fecha ao entrar) com gatilho de início da luta e barra de vida do Boss na HUD.
 
 #### 3.3 Boss Final do Castelo
-- [ ] Criar `boss.tscn` e máquina de estados dedicada (`IDLE_COOLDOWN`, `CHARGE_DASH`, `GROUND_SLAM`, `PROJECTILE_FAN`, `PHASE_TRANSITION`, `DEAD`).
-- [ ] Implementar telegrafia clara antes de cada golpe (preparação de `0.4s–0.6s` para o jogador ler e reagir com Pulo ou Dash).
-- [ ] Implementar **Fase 2 (abaixo de 50% de HP):** breve rugido/transição invencível, aumento leve de velocidade e liberação do 3º padrão de ataque.
-- [ ] Disparar evento de vitória quando o Boss morrer.
+- [x] Criar `boss.tscn` e máquina de estados dedicada (`IDLE_COOLDOWN`, `CHARGE_DASH`, `GROUND_SLAM`, `PROJECTILE_FAN`, `PHASE_TRANSITION`, `DEAD`).
+- [x] Implementar telegrafia clara antes de cada golpe (preparação de `0.4s–0.6s` para o jogador ler e reagir com Pulo ou Dash).
+- [x] Implementar **Fase 2 (abaixo de 50% de HP):** breve rugido/transição invencível, aumento leve de velocidade e liberação do 3º padrão de ataque.
+- [x] Disparar evento de vitória quando o Boss morrer.
 
 > **Critério de Conclusão do Marco 3:** É possível jogar do início da Sala 1 até derrotar o Boss na Sala 4 sem precisar reiniciar pelo editor; morrer em qualquer sala ou no Boss renasce corretamente no último Checkpoint ativado.
 
