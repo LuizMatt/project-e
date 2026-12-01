@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://h8y1v4m7n2r9f"]
+
+[ext_resource type="Script" path="res://scripts/interactables/checkpoint.gd" id="1_cp_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cp"]
+size = Vector2(24, 40)
+
+[node name="checkpoint" type="Area2D" unique_id=306100001]
+collision_layer = 128
+collision_mask = 2
+script = ExtResource("1_cp_script")
+checkpoint_id = "cp_1"
+
+[node name="Visual" type="Polygon2D" parent="." unique_id=306100002]
+color = Color(0.45, 0.5, 0.65, 1)
+polygon = PackedVector2Array(-8, 20, -8, -12, 0, -20, 8, -12, 8, 20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=306100003]
+shape = SubResource("RectangleShape2D_cp")
+debug_color = Color(0.25, 0.85, 1, 0.35)

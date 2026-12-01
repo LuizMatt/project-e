@@ -46,6 +46,7 @@ var _blink_accum: float = 0.0
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var health_component: HealthComponent = $HealthComponent
+@onready var hurtbox: HurtboxComponent = $Hurtbox
 @onready var hurtbox_collision: CollisionShape2D = $Hurtbox/CollisionShape2D
 @onready var attack_hitbox: HitboxComponent = $AttackHitbox
 @onready var attack_collision: CollisionShape2D = $AttackHitbox/CollisionShape2D
@@ -55,6 +56,7 @@ func _ready() -> void:
 	health_component.damaged.connect(_on_damaged)
 	health_component.died.connect(_on_died)
 	health_component.invincibility_ended.connect(_on_invincibility_ended)
+	hurtbox.hazard_hit.connect(_on_hazard_hit)
 
 func _physics_process(delta: float) -> void:
 	_update_timers(delta)
@@ -243,6 +245,13 @@ func _on_damaged(_amount: int, knockback_dir: Vector2) -> void:
 	_hurt_timer = hurt_duration
 	var push_x := knockback_dir.x if knockback_dir.x != 0.0 else -facing_dir
 	velocity = Vector2(push_x * hurt_knockback.x, hurt_knockback.y)
+
+func _on_hazard_hit(_hitbox: HitboxComponent) -> void:
+	if health_component.current_health <= 0:
+		return
+	global_position = last_safe_position
+	velocity = Vector2.ZERO
+	_hurt_timer = 0.08
 
 func _on_died() -> void:
 	_cancel_attack_hitbox()
