@@ -1,0 +1,16 @@
+[gd_resource type="TileSet" format=3 uid="uid://c3k8m5r2p7x4n"]
+
+[ext_resource type="Texture2D" uid="uid://cvjhep8g0kwvy" path="res://assets/sprites/castle-floor-0001.png" id="1_floor"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_castle"]
+texture = ExtResource("1_floor")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[resource]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
+sources/1 = SubResource("TileSetAtlasSource_castle")

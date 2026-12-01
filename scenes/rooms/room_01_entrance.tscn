@@ -1,0 +1,78 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://scripts/rooms/base_room.gd" id="1_8god5"]
+[ext_resource type="TileSet" path="res://assets/tilesets/castle_tileset.tres" id="2_xuw5k"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_qacns"]
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="4_jsfm4"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="5_b8rc5"]
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="6_r7qp0"]
+[ext_resource type="Script" path="res://scripts/interactables/spawn_point.gd" id="7_lciho"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/spikes.tscn" id="8_nxj8m"]
+[ext_resource type="Script" path="res://scripts/interactables/spikes.gd" id="9_mwn83"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/patrol_enemy.tscn" id="10_vjji6"]
+[ext_resource type="Script" path="res://scripts/enemies/patrol_enemy.gd" id="11_rvsnv"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/room_transition.tscn" id="12_rl6vk"]
+[ext_resource type="Script" path="res://scripts/interactables/room_transition.gd" id="13_ws41l"]
+
+[node name="room_01_entrance" type="Node2D" unique_id=1897395750]
+script = ExtResource("1_8god5")
+
+[node name="CameraBounds" type="ReferenceRect" parent="." unique_id=1311901538]
+offset_right = 1280.0
+offset_bottom = 360.0
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=700428580]
+tile_map_data = PackedByteArray("AAAAAAAAAQAAAAAAAAABAAAAAQABAAAAAAACAAAAAQAAAAAAAAADAAAAAQABAAAAAAAEAAAAAQAAAAAAAAAFAAAAAQABAAAAAAAGAAAAAQAAAAAAAAAHAAAAAQABAAAAAAAIAAAAAQAAAAAAAAAJAAAAAQABAAAAAAAKAAAAAQAAAAAAAAALAAAAAQABAAAAAAAMAAAAAQAAAAAAAAANAAAAAQABAAAAAAAOAAAAAQAAAAAAAAAPAAAAAQABAAAAAAAQAAAAAQAAAAAAAAARAAAAAQABAAAAAAASAAAAAQAAAAAAAAATAAAAAQABAAAAAAAUAAAAAQAAAAAAAAAVAAAAAQABAAAAAAAWAAAAAQAAAAAAAAAXAAAAAQABAAAAAAAYAAAAAQAAAAAAAAAZAAAAAQABAAAAAAAaAAAAAQAAAAAAAAAbAAAAAQABAAAAAAAcAAAAAQAAAAAAAAAdAAAAAQABAAAAAAAeAAAAAQAAAAAAAAAfAAAAAQABAAAAAAAgAAAAAQAAAAAAAAAhAAAAAQABAAAAAAAiAAAAAQAAAAAAAAAjAAAAAQABAAAAAAAkAAAAAQAAAAAAAAAlAAAAAQABAAAAAAAmAAAAAQAAAAAAAAAnAAAAAQABAAAAAAAAAAkAAQABAAAAAAABAAkAAQAAAAAAAAACAAkAAQABAAAAAAADAAkAAQAAAAAAAAAEAAkAAQABAAAAAAAFAAkAAQAAAAAAAAAGAAkAAQABAAAAAAAHAAkAAQAAAAAAAAAIAAkAAQABAAAAAAAJAAkAAQAAAAAAAAAKAAkA//////////8LAAkA//////////8MAAkAAQABAAAAAAANAAkAAQAAAAAAAAAOAAkAAQABAAAAAAAPAAkAAQAAAAAAAAAQAAkAAQABAAAAAAARAAkAAQAAAAAAAAASAAkAAQABAAAAAAATAAkAAQAAAAAAAAAUAAkAAQABAAAAAAAVAAkAAQAAAAAAAAAWAAkAAQABAAAAAAAXAAkAAQAAAAAAAAAYAAkAAQABAAAAAAAZAAkA//////////8aAAkA//////////8bAAkAAQAAAAAAAAAcAAkAAQABAAAAAAAdAAkAAQAAAAAAAAAeAAkAAQABAAAAAAAfAAkAAQAAAAAAAAAgAAkAAQABAAAAAAAhAAkAAQAAAAAAAAAiAAkAAQABAAAAAAAjAAkAAQAAAAAAAAAkAAkAAQABAAAAAAAlAAkAAQAAAAAAAAAmAAkAAQABAAAAAAAnAAkAAQAAAAAAAAAAAAoAAQAAAAAAAAABAAoAAQABAAAAAAACAAoAAQAAAAAAAAADAAoAAQABAAAAAAAEAAoAAQAAAAAAAAAFAAoAAQABAAAAAAAGAAoAAQAAAAAAAAAHAAoAAQABAAAAAAAIAAoAAQAAAAAAAAAJAAoAAQABAAAAAAAKAAoAAQAAAAAAAAALAAoAAQABAAAAAAAMAAoAAQAAAAAAAAANAAoAAQABAAAAAAAOAAoAAQAAAAAAAAAPAAoAAQABAAAAAAAQAAoAAQAAAAAAAAARAAoAAQABAAAAAAASAAoAAQAAAAAAAAATAAoAAQABAAAAAAAUAAoAAQAAAAAAAAAVAAoAAQABAAAAAAAWAAoAAQAAAAAAAAAXAAoAAQABAAAAAAAYAAoAAQAAAAAAAAAZAAoAAQABAAAAAAAaAAoAAQAAAAAAAAAbAAoAAQABAAAAAAAcAAoAAQAAAAAAAAAdAAoAAQABAAAAAAAeAAoAAQAAAAAAAAAfAAoAAQABAAAAAAAgAAoAAQAAAAAAAAAhAAoAAQABAAAAAAAiAAoAAQAAAAAAAAAjAAoAAQABAAAAAAAkAAoAAQAAAAAAAAAlAAoAAQABAAAAAAAmAAoAAQAAAAAAAAAnAAoAAQABAAAAAAAAAAsAAQABAAAAAAABAAsAAQAAAAAAAAACAAsAAQABAAAAAAADAAsAAQAAAAAAAAAEAAsAAQABAAAAAAAFAAsAAQAAAAAAAAAGAAsAAQABAAAAAAAHAAsAAQAAAAAAAAAIAAsAAQABAAAAAAAJAAsAAQAAAAAAAAAKAAsAAQABAAAAAAALAAsAAQAAAAAAAAAMAAsAAQABAAAAAAANAAsAAQAAAAAAAAAOAAsAAQABAAAAAAAPAAsAAQAAAAAAAAAQAAsAAQABAAAAAAARAAsAAQAAAAAAAAASAAsAAQABAAAAAAATAAsAAQAAAAAAAAAUAAsAAQABAAAAAAAVAAsAAQAAAAAAAAAWAAsAAQABAAAAAAAXAAsAAQAAAAAAAAAYAAsAAQABAAAAAAAZAAsAAQAAAAAAAAAaAAsAAQABAAAAAAAbAAsAAQAAAAAAAAAcAAsAAQABAAAAAAAdAAsAAQAAAAAAAAAeAAsAAQABAAAAAAAfAAsAAQAAAAAAAAAgAAsAAQABAAAAAAAhAAsAAQAAAAAAAAAiAAsAAQABAAAAAAAjAAsAAQAAAAAAAAAkAAsAAQABAAAAAAAlAAsAAQAAAAAAAAAmAAsAAQABAAAAAAAnAAsAAQAAAAAAAAAAAAEAAQABAAAAAAAAAAIAAQAAAAAAAAAAAAMAAQABAAAAAAAAAAQAAQAAAAAAAAAAAAUAAQABAAAAAAAAAAYAAQAAAAAAAAAAAAcAAQABAAAAAAAAAAgAAQAAAAAAAAAnAAEAAQAAAAAAAAAnAAIAAQABAAAAAAAnAAMAAQAAAAAAAAAnAAQAAQABAAAAAAAnAAUAAQAAAAAAAAAQAAcAAQABAAAAAAARAAcAAQAAAAAAAAASAAcAAQABAAAAAAATAAcAAQAAAAAAAAAUAAcAAQABAAAAAAA=")
+tile_set = ExtResource("2_xuw5k")
+
+[node name="player" type="CharacterBody2D" parent="." unique_id=665754835 instance=ExtResource("3_qacns")]
+position = Vector2(80, 268)
+collision_layer = 2
+script = ExtResource("4_jsfm4")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=771122334 instance=ExtResource("5_b8rc5")]
+script = ExtResource("6_r7qp0")
+
+[node name="SpawnDefault" type="Marker2D" parent="." unique_id=998895857]
+position = Vector2(80, 268)
+script = ExtResource("7_lciho")
+
+[node name="SpawnFromRoom02" type="Marker2D" parent="." unique_id=1659223349]
+position = Vector2(1180, 268)
+script = ExtResource("7_lciho")
+spawn_id = "from_room_02"
+facing_dir = -1.0
+
+[node name="Spikes1" type="Area2D" parent="." unique_id=304100001 instance=ExtResource("8_nxj8m")]
+position = Vector2(352, 312)
+collision_layer = 32
+collision_mask = 64
+script = ExtResource("9_mwn83")
+knockback_force = 0.0
+is_hazard = true
+
+[node name="Spikes2" type="Area2D" parent="." unique_id=1844202710 instance=ExtResource("8_nxj8m")]
+position = Vector2(832, 312)
+collision_layer = 32
+collision_mask = 64
+script = ExtResource("9_mwn83")
+knockback_force = 0.0
+is_hazard = true
+
+[node name="PatrolEnemy1" type="CharacterBody2D" parent="." unique_id=987654321 instance=ExtResource("10_vjji6")]
+position = Vector2(560, 268)
+collision_layer = 4
+script = ExtResource("11_rvsnv")
+
+[node name="PatrolEnemy2" type="CharacterBody2D" parent="." unique_id=908966541 instance=ExtResource("10_vjji6")]
+position = Vector2(990, 268)
+collision_layer = 4
+script = ExtResource("11_rvsnv")
+
+[node name="ToRoom02" type="Area2D" parent="." unique_id=1347708505 instance=ExtResource("12_rl6vk")]
+position = Vector2(1240, 256)
+collision_layer = 128
+collision_mask = 2
+script = ExtResource("13_ws41l")
+target_scene_path = "res://scenes/rooms/room_02_hall.tscn"
+target_spawn_id = "from_room_01"

@@ -1,0 +1,139 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://scripts/rooms/base_room.gd" id="1_npgs7"]
+[ext_resource type="TileSet" path="res://assets/tilesets/castle_tileset.tres" id="2_korir"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_nxft2"]
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="4_5351g"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="5_5ugso"]
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="6_hmpea"]
+[ext_resource type="Script" path="res://scripts/interactables/spawn_point.gd" id="7_0obho"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/spikes.tscn" id="8_jgpot"]
+[ext_resource type="Script" path="res://scripts/interactables/spikes.gd" id="9_o5oxx"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/patrol_enemy.tscn" id="10_2o7ja"]
+[ext_resource type="Script" path="res://scripts/enemies/patrol_enemy.gd" id="11_orwpc"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/ranged_enemy.tscn" id="12_20frk"]
+[ext_resource type="Script" path="res://scripts/enemies/ranged_enemy.gd" id="13_86cji"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/flying_enemy.tscn" id="14_3ff6c"]
+[ext_resource type="Script" path="res://scripts/enemies/flying_enemy.gd" id="15_k7khi"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/checkpoint.tscn" id="16_y3hij"]
+[ext_resource type="Script" path="res://scripts/interactables/checkpoint.gd" id="17_e31nj"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/health_pickup.tscn" id="18_7h3x6"]
+[ext_resource type="Script" path="res://scripts/interactables/health_pickup.gd" id="19_02ysg"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/room_transition.tscn" id="20_mfv6c"]
+[ext_resource type="Script" path="res://scripts/interactables/room_transition.gd" id="21_qn8pg"]
+
+[node name="room_03_gauntlet" type="Node2D" unique_id=1206777320]
+script = ExtResource("1_npgs7")
+
+[node name="CameraBounds" type="ReferenceRect" parent="." unique_id=204755757]
+offset_right = 1600.0
+offset_bottom = 360.0
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=390856134]
+tile_map_data = PackedByteArray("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AAAAAAsAAQABAAAAAAABAAsAAQAAAAAAAAACAAsAAQABAAAAAAADAAsAAQAAAAAAAAAEAAsAAQABAAAAAAAFAAsAAQAAAAAAAAAGAAsAAQABAAAAAAAHAAsAAQAAAAAAAAAIAAsAAQABAAAAAAAJAAsAAQAAAAAAAAAKAAsAAQABAAAAAAALAAsAAQAAAAAAAAAMAAsAAQABAAAAAAANAAsAAQAAAAAAAAAOAAsAAQABAAAAAAAPAAsAAQAAAAAAAAAQAAsAAQABAAAAAAARAAsAAQAAAAAAAAASAAsAAQABAAAAAAATAAsAAQAAAAAAAAAUAAsAAQABAAAAAAAVAAsAAQAAAAAAAAAWAAsAAQABAAAAAAAXAAsAAQAAAAAAAAAYAAsAAQABAAAAAAAZAAsAAQAAAAAAAAAaAAsAAQABAAAAAAAbAAsAAQAAAAAAAAAcAAsAAQABAAAAAAAdAAsAAQAAAAAAAAAeAAsAAQABAAAAAAAfAAsAAQAAAAAAAAAgAAsAAQABAAAAAAAhAAsAAQAAAAAAAAAiAAsAAQABAAAAAAAjAAsAAQAAAAAAAAAkAAsAAQABAAAAAAAlAAsAAQAAAAAAAAAmAAsAAQABAAAAAAAnAAsAAQAAAAAAAAAoAAsAAQABAAAAAAApAAsAAQAAAAAAAAAqAAsAAQABAAAAAAArAAsAAQAAAAAAAAAsAAsAAQABAAAAAAAtAAsAAQAAAAAAAAAuAAsAAQABAAAAAAAvAAsAAQAAAAAAAAAwAAsAAQABAAAAAAAxAAsAAQAAAAAAAAAAAAEAAQABAAAAAAAAAAIAAQAAAAAAAAAAAAMAAQABAAAAAAAAAAQAAQAAAAAAAAAAAAUAAQABAAAAAAAxAAEAAQAAAAAAAAAxAAIAAQABAAAAAAAxAAMAAQAAAAAAAAAxAAQAAQABAAAAAAAxAAUAAQAAAAAAAAAOAAcAAQABAAAAAAAPAAcAAQAAAAAAAAAQAAcAAQABAAAAAAARAAcAAQAAAAAAAAASAAcAAQABAAAAAAAaAAcAAQABAAAAAAAbAAcAAQAAAAAAAAAcAAcAAQABAAAAAAAdAAcAAQAAAAAAAAA=")
+tile_set = ExtResource("2_korir")
+
+[node name="player" type="CharacterBody2D" parent="." unique_id=665754835 instance=ExtResource("3_nxft2")]
+position = Vector2(80, 268)
+collision_layer = 2
+script = ExtResource("4_5351g")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=771122334 instance=ExtResource("5_5ugso")]
+script = ExtResource("6_hmpea")
+
+[node name="SpawnDefault" type="Marker2D" parent="." unique_id=1544154351]
+position = Vector2(80, 268)
+script = ExtResource("7_0obho")
+
+[node name="SpawnFromRoom02" type="Marker2D" parent="." unique_id=471402303]
+position = Vector2(80, 268)
+script = ExtResource("7_0obho")
+spawn_id = "from_room_02"
+
+[node name="Spikes1" type="Area2D" parent="." unique_id=304100001 instance=ExtResource("8_jgpot")]
+position = Vector2(352, 312)
+collision_layer = 32
+collision_mask = 64
+script = ExtResource("9_o5oxx")
+knockback_force = 0.0
+is_hazard = true
+
+[node name="Spikes2" type="Area2D" parent="." unique_id=1647841147 instance=ExtResource("8_jgpot")]
+position = Vector2(704, 312)
+collision_layer = 32
+collision_mask = 64
+script = ExtResource("9_o5oxx")
+knockback_force = 0.0
+is_hazard = true
+
+[node name="Spikes3" type="Area2D" parent="." unique_id=1346170306 instance=ExtResource("8_jgpot")]
+position = Vector2(1024, 312)
+collision_layer = 32
+collision_mask = 64
+script = ExtResource("9_o5oxx")
+knockback_force = 0.0
+is_hazard = true
+
+[node name="PatrolEnemy1" type="CharacterBody2D" parent="." unique_id=987654321 instance=ExtResource("10_2o7ja")]
+position = Vector2(490, 268)
+collision_layer = 4
+script = ExtResource("11_orwpc")
+
+[node name="PatrolEnemy2" type="CharacterBody2D" parent="." unique_id=1321594700 instance=ExtResource("10_2o7ja")]
+position = Vector2(900, 268)
+collision_layer = 4
+script = ExtResource("11_orwpc")
+
+[node name="RangedEnemy1" type="CharacterBody2D" parent="." unique_id=302100001 instance=ExtResource("12_20frk")]
+position = Vector2(540, 204)
+collision_layer = 4
+script = ExtResource("13_86cji")
+base_color = Color(0.65, 0.35, 1, 1)
+
+[node name="RangedEnemy2" type="CharacterBody2D" parent="." unique_id=253275158 instance=ExtResource("12_20frk")]
+position = Vector2(1140, 268)
+collision_layer = 4
+script = ExtResource("13_86cji")
+base_color = Color(0.65, 0.35, 1, 1)
+
+[node name="FlyingEnemy1" type="CharacterBody2D" parent="." unique_id=303100001 instance=ExtResource("14_3ff6c")]
+position = Vector2(760, 150)
+collision_layer = 4
+script = ExtResource("15_k7khi")
+uses_gravity = false
+base_color = Color(0.25, 0.85, 0.85, 1)
+
+[node name="Checkpoint2" type="Area2D" parent="." unique_id=306100001 instance=ExtResource("16_y3hij")]
+position = Vector2(1340, 272)
+collision_layer = 128
+collision_mask = 2
+script = ExtResource("17_e31nj")
+checkpoint_id = "cp_room_03"
+
+[node name="HealthPickup1" type="Area2D" parent="." unique_id=305100001 instance=ExtResource("18_7h3x6")]
+position = Vector2(1410, 264)
+collision_layer = 128
+collision_mask = 2
+script = ExtResource("19_02ysg")
+
+[node name="HealthPickup2" type="Area2D" parent="." unique_id=1461769074 instance=ExtResource("18_7h3x6")]
+position = Vector2(1450, 264)
+collision_layer = 128
+collision_mask = 2
+script = ExtResource("19_02ysg")
+
+[node name="ToRoom02" type="Area2D" parent="." unique_id=36092961 instance=ExtResource("20_mfv6c")]
+position = Vector2(24, 256)
+collision_layer = 128
+collision_mask = 2
+script = ExtResource("21_qn8pg")
+target_scene_path = "res://scenes/rooms/room_02_hall.tscn"
+target_spawn_id = "from_room_03"
+
+[node name="ToRoom04" type="Area2D" parent="." unique_id=958495037 instance=ExtResource("20_mfv6c")]
+position = Vector2(1560, 256)
+collision_layer = 128
+collision_mask = 2
+script = ExtResource("21_qn8pg")
+target_scene_path = "res://scenes/rooms/room_04_boss.tscn"
+target_spawn_id = "from_room_03"
