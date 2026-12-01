@@ -8,7 +8,7 @@ func _ready() -> void:
 	if gm != null:
 		var spawn_pos: Vector2 = gm.get_respawn_position(scene_file_path, player.global_position)
 		player.global_position = spawn_pos
-		player.last_safe_position = spawn_pos
+		player.set_safe_position(spawn_pos)
 
 	player.health_component.health_changed.connect(_on_player_health_changed)
 	_on_player_health_changed(player.health_component.current_health, player.health_component.max_health)

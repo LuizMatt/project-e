@@ -16,12 +16,15 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 
 func _on_body_entered(body: Node2D) -> void:
+	if is_activated:
+		return
 	var player := body as Player
 	if player == null:
 		return
 	if player.health_component.current_health <= 0:
 		return
 
+	is_activated = true
 	var scene_path := ""
 	if get_tree().current_scene != null:
 		scene_path = get_tree().current_scene.scene_file_path
@@ -31,10 +34,8 @@ func _on_body_entered(body: Node2D) -> void:
 		gm.register_checkpoint(scene_path, global_position, checkpoint_id)
 	player.health_component.heal(player.health_component.max_health)
 
-	if not is_activated:
-		is_activated = true
-		visual.color = active_color
-		var tween := create_tween()
-		tween.tween_property(visual, "scale", Vector2(1.25, 1.25), 0.12)
-		tween.tween_property(visual, "scale", Vector2.ONE, 0.12)
-		activated.emit(checkpoint_id)
+	visual.color = active_color
+	var tween := create_tween()
+	tween.tween_property(visual, "scale", Vector2(1.25, 1.25), 0.12)
+	tween.tween_property(visual, "scale", Vector2.ONE, 0.12)
+	activated.emit(checkpoint_id)
