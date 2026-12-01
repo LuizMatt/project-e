@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://d2k7p9m4v1x8q"]
+
+[ext_resource type="Script" path="res://scripts/projectiles/enemy_projectile.gd" id="1_proj_script"]
+[ext_resource type="Texture2D" uid="uid://b8ptn4rhxe3ef" path="res://assets/icons/icon.svg" id="2_proj_icon"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_proj"]
+radius = 6.0
+
+[node name="enemy_projectile" type="Area2D" unique_id=301100001]
+collision_layer = 32
+collision_mask = 65
+script = ExtResource("1_proj_script")
+damage = 1
+knockback_force = 140.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=301100002]
+modulate = Color(1, 0.8, 0.2, 1)
+scale = Vector2(0.09, 0.09)
+texture = ExtResource("2_proj_icon")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=301100003]
+shape = SubResource("CircleShape2D_proj")
+debug_color = Color(1, 0.6, 0.1, 0.5)

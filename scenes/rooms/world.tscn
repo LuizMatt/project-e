@@ -5,6 +5,11 @@
 [ext_resource type="PackedScene" uid="uid://b5m8qx4n1t6vp" path="res://scenes/enemies/patrol_enemy.tscn" id="3_enemy_scene"]
 [ext_resource type="Script" path="res://scripts/rooms/world.gd" id="4_world_script"]
 [ext_resource type="PackedScene" uid="uid://c8h4u2d9p1x7k" path="res://scenes/ui/hud.tscn" id="5_hud_scene"]
+[ext_resource type="PackedScene" uid="uid://c6n8r2t5w1y4b" path="res://scenes/enemies/ranged_enemy.tscn" id="6_ranged_scene"]
+[ext_resource type="PackedScene" uid="uid://e4m9q1z7k2v5n" path="res://scenes/enemies/flying_enemy.tscn" id="7_flying_scene"]
+[ext_resource type="PackedScene" uid="uid://f7r2t8x3m1p6c" path="res://scenes/interactables/spikes.tscn" id="8_spikes_scene"]
+[ext_resource type="PackedScene" uid="uid://g3w6n9p2q5k8d" path="res://scenes/interactables/health_pickup.tscn" id="9_pickup_scene"]
+[ext_resource type="PackedScene" uid="uid://h8y1v4m7n2r9f" path="res://scenes/interactables/checkpoint.tscn" id="10_cp_scene"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tlwt5"]
 texture = ExtResource("2_fj7yv")
@@ -31,5 +36,20 @@ position = Vector2(64, 250)
 
 [node name="patrol_enemy" parent="." unique_id=987654320 instance=ExtResource("3_enemy_scene")]
 position = Vector2(350, 250)
+
+[node name="ranged_enemy" parent="." unique_id=987654340 instance=ExtResource("6_ranged_scene")]
+position = Vector2(560, 250)
+
+[node name="flying_enemy" parent="." unique_id=987654341 instance=ExtResource("7_flying_scene")]
+position = Vector2(440, 140)
+
+[node name="spikes" parent="." unique_id=987654342 instance=ExtResource("8_spikes_scene")]
+position = Vector2(220, 280)
+
+[node name="health_pickup" parent="." unique_id=987654343 instance=ExtResource("9_pickup_scene")]
+position = Vector2(280, 240)
+
+[node name="checkpoint" parent="." unique_id=987654344 instance=ExtResource("10_cp_scene")]
+position = Vector2(460, 268)
 
 [node name="HUD" parent="." unique_id=771122334 instance=ExtResource("5_hud_scene")]

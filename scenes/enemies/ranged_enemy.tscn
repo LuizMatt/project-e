@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://c6n8r2t5w1y4b"]
+
+[ext_resource type="Script" path="res://scripts/enemies/ranged_enemy.gd" id="1_ranged_script"]
+[ext_resource type="Texture2D" uid="uid://b8ptn4rhxe3ef" path="res://assets/icons/icon.svg" id="2_ranged_icon"]
+[ext_resource type="Script" path="res://scripts/components/health_component.gd" id="3_health"]
+[ext_resource type="Script" path="res://scripts/components/hurtbox_component.gd" id="4_hurtbox"]
+[ext_resource type="Script" path="res://scripts/components/hitbox_component.gd" id="5_hitbox"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(30, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(32, 34)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_contact"]
+size = Vector2(26, 28)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_detect"]
+radius = 220.0
+
+[node name="ranged_enemy" type="CharacterBody2D" unique_id=302100001]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_ranged_script")
+base_color = Color(0.65, 0.35, 1, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=302100002]
+modulate = Color(0.65, 0.35, 1, 1)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_ranged_icon")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=302100003]
+shape = SubResource("RectangleShape2D_body")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=302100004]
+script = ExtResource("3_health")
+max_health = 2
+invincibility_duration = 0.1
+
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health_component") unique_id=302100005]
+collision_layer = 16
+collision_mask = 8
+script = ExtResource("4_hurtbox")
+health_component = NodePath("../HealthComponent")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=302100006]
+shape = SubResource("RectangleShape2D_hurt")
+debug_color = Color(0.9, 0.1, 0.1, 0.4)
+
+[node name="ContactHitbox" type="Area2D" parent="." unique_id=302100007]
+collision_layer = 32
+collision_mask = 64
+script = ExtResource("5_hitbox")
+damage = 1
+knockback_force = 160.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactHitbox" unique_id=302100008]
+shape = SubResource("RectangleShape2D_contact")
+debug_color = Color(0.95, 0.55, 0.1, 0.4)
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=302100009]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=302100010]
+shape = SubResource("CircleShape2D_detect")
+debug_color = Color(0.5, 0.3, 0.9, 0.15)
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=302100011]
+position = Vector2(-18, 0)

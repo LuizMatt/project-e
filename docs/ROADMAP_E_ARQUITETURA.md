@@ -219,16 +219,16 @@ Use as caixas `[ ]` abaixo para acompanhar sua evolução. **Regra principal:** 
 > **Objetivo:** Criar as peças de gameplay que vão rechear as salas do castelo.
 
 #### 2.1 Base de Inimigos e os 3 Arquétipos Genéricos
-- [ ] Criar `base_enemy.gd` centralizando gravidade, knockback, flash de dano e morte.
-- [ ] **Inimigo 1 — Terrestre Patrulheiro (`patrol_enemy`):** evoluir o inimigo atual com `RayCast2D` / área frontal para dar uma investida ou ataque curto quando o Player se aproxima.
-- [ ] **Inimigo 2 — Atirador à Distância (`ranged_enemy`):** detecta a direção do Player, faz breve telegrafia visual (carregamento do tiro) e dispara `enemy_projectile.tscn`.
-- [ ] **Inimigo 3 — Aéreo (`flying_enemy`):** flutua no ar sem gravidade e avança na direção do Player ao detectá-lo, retornando à altura base depois.
+- [x] Criar `base_enemy.gd` centralizando gravidade, knockback, flash de dano e morte.
+- [x] **Inimigo 1 — Terrestre Patrulheiro (`patrol_enemy`):** evoluir o inimigo atual com `RayCast2D` / área frontal para dar uma investida ou ataque curto quando o Player se aproxima.
+- [x] **Inimigo 2 — Atirador à Distância (`ranged_enemy`):** detecta a direção do Player, faz breve telegrafia visual (carregamento do tiro) e dispara `enemy_projectile.tscn`.
+- [x] **Inimigo 3 — Aéreo (`flying_enemy`):** flutua no ar sem gravidade e avança na direção do Player ao detectá-lo, retornando à altura base depois.
 
 #### 2.2 Elementos de Fase e Sobrevivência
-- [ ] Criar Autoload inicial `GameManager` (`scripts/autoload/game_manager.gd`) guardando vida atual e último Checkpoint ativo.
-- [ ] Criar **Espinhos (`spikes.tscn`)** marcados como `is_hazard = true`: tiram 1 de vida e devolvem o Player para `last_safe_position` (ou matam se for o último ponto de vida).
-- [ ] Criar **Item de Cura (`health_pickup.tscn`)** que restaura `+1` de HP (`@export var heal_amount: int = 1`) ao encostar.
-- [ ] Criar **Checkpoint (`checkpoint.tscn`)** que salva a posição atual no `GameManager` e restaura toda a vida do Player ao ser ativado (com feedback visual de ativação).
+- [x] Criar Autoload inicial `GameManager` (`scripts/autoload/game_manager.gd`) guardando vida atual e último Checkpoint ativo.
+- [x] Criar **Espinhos (`spikes.tscn`)** marcados como `is_hazard = true`: tiram 1 de vida e devolvem o Player para `last_safe_position` (ou matam se for o último ponto de vida).
+- [x] Criar **Item de Cura (`health_pickup.tscn`)** que restaura `+1` de HP (`@export var heal_amount: int = 1`) ao encostar.
+- [x] Criar **Checkpoint (`checkpoint.tscn`)** que salva a posição atual no `GameManager` e restaura toda a vida do Player ao ser ativado (com feedback visual de ativação).
 
 > **Critério de Conclusão do Marco 2:** Em uma sala de testes expandida, os 3 tipos de inimigos funcionam juntos sem bugs de colisão, projéteis somem ao bater na parede ou acertar o Player, espinhos reposicionam o Player corretamente e o Checkpoint salva/cura.
 

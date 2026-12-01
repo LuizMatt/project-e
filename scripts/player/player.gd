@@ -11,6 +11,7 @@ enum State { IDLE, RUN, JUMP, FALL, DASH, ATTACK, HURT, DEAD }
 @export var jump_cut_multiplier: float = 0.5
 @export var coyote_time: float = 0.10
 @export var jump_buffer_time: float = 0.10
+@export var safe_position_interval: float = 0.20
 
 @export_group("Dash")
 @export var dash_speed: float = 520.0
@@ -28,6 +29,8 @@ enum State { IDLE, RUN, JUMP, FALL, DASH, ATTACK, HURT, DEAD }
 var current_state: State = State.IDLE
 var facing_dir: float = 1.0
 var last_safe_position: Vector2 = Vector2.ZERO
+var _pending_safe_pos: Vector2 = Vector2.ZERO
+var _safe_pos_timer: float = 0.0
 
 var _coyote_timer: float = 0.0
 var _jump_buffer_timer: float = 0.0
@@ -46,15 +49,17 @@ var _blink_accum: float = 0.0
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var health_component: HealthComponent = $HealthComponent
+@onready var hurtbox: HurtboxComponent = $Hurtbox
 @onready var hurtbox_collision: CollisionShape2D = $Hurtbox/CollisionShape2D
 @onready var attack_hitbox: HitboxComponent = $AttackHitbox
 @onready var attack_collision: CollisionShape2D = $AttackHitbox/CollisionShape2D
 
 func _ready() -> void:
-	last_safe_position = global_position
+	set_safe_position(global_position)
 	health_component.damaged.connect(_on_damaged)
 	health_component.died.connect(_on_died)
 	health_component.invincibility_ended.connect(_on_invincibility_ended)
+	hurtbox.hazard_hit.connect(_on_hazard_hit)
 
 func _physics_process(delta: float) -> void:
 	_update_timers(delta)
@@ -105,8 +110,7 @@ func _physics_process(delta: float) -> void:
 		_:
 			_process_free_state(delta)
 			move_and_slide()
-			if is_on_floor():
-				last_safe_position = global_position
+			_update_safe_position(delta)
 
 func _update_timers(delta: float) -> void:
 	if is_on_floor():
@@ -243,6 +247,39 @@ func _on_damaged(_amount: int, knockback_dir: Vector2) -> void:
 	_hurt_timer = hurt_duration
 	var push_x := knockback_dir.x if knockback_dir.x != 0.0 else -facing_dir
 	velocity = Vector2(push_x * hurt_knockback.x, hurt_knockback.y)
+
+func set_safe_position(pos: Vector2) -> void:
+	last_safe_position = pos
+	_pending_safe_pos = pos
+	_safe_pos_timer = 0.0
+
+func _is_overlapping_hazard() -> bool:
+	if hurtbox == null:
+		return false
+	for area in hurtbox.get_overlapping_areas():
+		var hitbox := area as HitboxComponent
+		if hitbox != null and hitbox.is_hazard:
+			return true
+	return false
+
+func _update_safe_position(delta: float) -> void:
+	if is_on_floor() and not _is_overlapping_hazard():
+		_safe_pos_timer += delta
+		if _safe_pos_timer >= safe_position_interval:
+			last_safe_position = _pending_safe_pos
+			_pending_safe_pos = global_position
+			_safe_pos_timer = 0.0
+	else:
+		_safe_pos_timer = 0.0
+
+func _on_hazard_hit(_hitbox: HitboxComponent) -> void:
+	if health_component.current_health <= 0:
+		return
+	global_position = last_safe_position
+	velocity = Vector2.ZERO
+	_hurt_timer = 0.08
+	_safe_pos_timer = 0.0
+	_pending_safe_pos = last_safe_position
 
 func _on_died() -> void:
 	_cancel_attack_hitbox()
