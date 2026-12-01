@@ -12,8 +12,13 @@ var is_activated: bool = false
 @onready var visual: Polygon2D = $Visual
 
 func _ready() -> void:
-	visual.color = inactive_color
+	visual.color = active_color if is_activated else inactive_color
 	body_entered.connect(_on_body_entered)
+
+func set_already_activated() -> void:
+	is_activated = true
+	if visual != null:
+		visual.color = active_color
 
 func _on_body_entered(body: Node2D) -> void:
 	if is_activated:

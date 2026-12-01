@@ -28,6 +28,7 @@ enum State { IDLE, RUN, JUMP, FALL, DASH, ATTACK, HURT, DEAD }
 
 var current_state: State = State.IDLE
 var facing_dir: float = 1.0
+var controls_locked: bool = false
 var last_safe_position: Vector2 = Vector2.ZERO
 var _pending_safe_pos: Vector2 = Vector2.ZERO
 var _safe_pos_timer: float = 0.0
@@ -48,6 +49,7 @@ var _hurt_timer: float = 0.0
 var _blink_accum: float = 0.0
 
 @onready var sprite: Sprite2D = $Sprite2D
+@onready var camera: Camera2D = $Camera2D
 @onready var health_component: HealthComponent = $HealthComponent
 @onready var hurtbox: HurtboxComponent = $Hurtbox
 @onready var hurtbox_collision: CollisionShape2D = $Hurtbox/CollisionShape2D
@@ -64,6 +66,13 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	_update_timers(delta)
 	_update_invincibility_visual(delta)
+
+	if controls_locked and current_state != State.DEAD:
+		if not is_on_floor():
+			velocity += get_gravity() * delta
+		velocity.x = move_toward(velocity.x, 0.0, speed * 4.0 * delta)
+		move_and_slide()
+		return
 
 	match current_state:
 		State.DEAD:
@@ -168,6 +177,28 @@ func _set_facing(dir: float) -> void:
 	facing_dir = dir
 	sprite.flip_h = dir < 0.0
 	attack_hitbox.scale.x = dir
+
+func set_facing_direction(dir: float) -> void:
+	if dir == 0.0:
+		return
+	_set_facing(signf(dir))
+
+func set_controls_locked(locked: bool) -> void:
+	controls_locked = locked
+	if locked:
+		_cancel_attack_hitbox()
+		_jump_buffer_timer = 0.0
+		_dash_timer = 0.0
+		if current_state == State.DASH or current_state == State.ATTACK:
+			current_state = State.IDLE if is_on_floor() else State.FALL
+
+func apply_camera_limits(bounds: Rect2i) -> void:
+	if camera == null:
+		return
+	camera.limit_left = bounds.position.x
+	camera.limit_top = bounds.position.y
+	camera.limit_right = bounds.position.x + bounds.size.x
+	camera.limit_bottom = bounds.position.y + bounds.size.y
 
 func try_consume_buffered_jump() -> bool:
 	if _jump_buffer_timer > 0.0 and _coyote_timer > 0.0:

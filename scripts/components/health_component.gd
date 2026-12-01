@@ -53,6 +53,12 @@ func heal(amount: int) -> void:
 		health_changed.emit(current_health, max_health)
 		healed.emit(restored)
 
+func set_health(value: int) -> void:
+	if _is_dead:
+		return
+	current_health = clampi(value, 0, max_health)
+	health_changed.emit(current_health, max_health)
+
 func set_temporary_invincibility(duration: float) -> void:
 	if _is_dead or duration <= 0.0:
 		return
