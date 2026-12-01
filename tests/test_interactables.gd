@@ -77,6 +77,26 @@ func _initialize() -> void:
 	_assert(gm.has_checkpoint == true and gm.checkpoint_id == "cp_test", "Checkpoint should register itself in GameManager")
 	_assert(gm.checkpoint_position.is_equal_approx(Vector2(420, 200)), "GameManager should store checkpoint global_position")
 
+	# 4. Jogador morto não deve consumir HealthPickup nem ativar Checkpoint
+	gm.reset_run()
+	var cp2 := CheckpointScene.instantiate() as Checkpoint
+	cp2.checkpoint_id = "cp_dead"
+	cp2.global_position = Vector2(520, 200)
+	root.add_child(cp2)
+	await process_frame
+
+	player.health_component._process(1.0)
+	player.health_component.take_damage(4, Vector2.LEFT)
+	_assert(player.health_component.current_health == 0, "Player should be dead (0 HP) for dead-player interactable test")
+
+	pickup2._on_body_entered(player)
+	_assert(not pickup2.is_queued_for_deletion(), "Dead player must not consume HealthPickup")
+	_assert(player.health_component.current_health == 0, "Dead player must remain at 0 HP after touching HealthPickup")
+
+	cp2._on_body_entered(player)
+	_assert(cp2.is_activated == false, "Dead player must not activate Checkpoint")
+	_assert(gm.has_checkpoint == false, "Dead player must not register Checkpoint in GameManager")
+
 	if failures == 0:
 		print("PASS: test_interactables")
 		quit(0)

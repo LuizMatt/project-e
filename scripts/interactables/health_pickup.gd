@@ -14,7 +14,7 @@ func _on_body_entered(body: Node2D) -> void:
 	var player := body as Player
 	if player == null:
 		return
-	if player.health_component.current_health >= player.health_component.max_health:
+	if player.health_component.current_health <= 0 or player.health_component.current_health >= player.health_component.max_health:
 		return
 
 	_collected = true

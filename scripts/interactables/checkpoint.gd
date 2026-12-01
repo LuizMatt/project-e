@@ -19,6 +19,8 @@ func _on_body_entered(body: Node2D) -> void:
 	var player := body as Player
 	if player == null:
 		return
+	if player.health_component.current_health <= 0:
+		return
 
 	var scene_path := ""
 	if get_tree().current_scene != null:
