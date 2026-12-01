@@ -14,3 +14,37 @@ offset_bottom = 28.0
 [node name="HeartsContainer" type="HBoxContainer" parent="MarginContainer" unique_id=771122336]
 layout_mode = 2
 theme_override_constants/separation = 4
+
+[node name="BossBarContainer" type="VBoxContainer" parent="."]
+visible = false
+offset_left = 140.0
+offset_top = 314.0
+offset_right = 500.0
+offset_bottom = 350.0
+theme_override_constants/separation = 2
+
+[node name="BossNameLabel" type="Label" parent="BossBarContainer"]
+layout_mode = 2
+text = "GUARDIÃO DO CASTELO"
+horizontal_alignment = 1
+
+[node name="BossHealthBar" type="ProgressBar" parent="BossBarContainer"]
+custom_minimum_size = Vector2(360, 12)
+layout_mode = 2
+max_value = 16.0
+value = 16.0
+show_percentage = false
+
+[node name="VictoryBanner" type="PanelContainer" parent="."]
+visible = false
+offset_left = 120.0
+offset_top = 130.0
+offset_right = 520.0
+offset_bottom = 220.0
+
+[node name="VictoryLabel" type="Label" parent="VictoryBanner"]
+layout_mode = 2
+text = "VITÓRIA! Castelo Conquistado
+Pressione [R] para jogar novamente"
+horizontal_alignment = 1
+vertical_alignment = 1
